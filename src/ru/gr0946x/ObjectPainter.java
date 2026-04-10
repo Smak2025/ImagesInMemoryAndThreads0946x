@@ -22,9 +22,12 @@ public class ObjectPainter {
             final int colorIndex = k;
             var th = new Thread(() -> {
                 for (int i = 4 * colorIndex; i < width; i+=4*4){
+
                     for (int j = 0; j < height; j++){
-                        g.setColor(colors[(i / 4) % 4]);
-                        g.fillRect(i, j, 4, 1);
+                        synchronized (g) {
+                            g.setColor(colors[(i / 4) % 4]);
+                            g.fillRect(i, j, 4, 1);
+                        }
                         try {
                             Thread.sleep(1);
                         } catch (InterruptedException e) {
