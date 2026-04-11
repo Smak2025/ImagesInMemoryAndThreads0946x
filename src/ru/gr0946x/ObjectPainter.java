@@ -24,13 +24,13 @@ public class ObjectPainter {
         for (int k = 0; k < procs; k++) {
             final int colorIndex = k;
             BufferedImage bi = new BufferedImage(
-                    width / procs,
+                    width / procs + 1,
                     height,
                     BufferedImage.TYPE_INT_RGB
             );
             var iGr = bi.getGraphics();
             var th = new Thread(() -> {
-                for (int i = 0; i < width / procs; i+=4){
+                for (int i = 0; i <= width / procs; i+=4){
                     for (int j = 0; j < height; j++){
                         iGr.setColor(colors[colorIndex]);
                         iGr.fillRect(i, j, 4, 1);
